@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+import { getPublishedPosts } from '../lib/posts';
+
+const posts = await getPublishedPosts();
+
+const socials = [
+  ...site.socials,
+  ...(site.email
+    ? [{ label: 'Email', href: `mailto:${site.email}` }]
+    : []),
+];
+---
+
+<BaseLayout>
+  <header>
+    <h1>{site.name}</h1>
+    <p class="bio">{site.bio}</p>
+    <ul class="socials">
+      {
+        socials.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              target={item.href.startsWith('mailto:') ? undefined : '_blank'}
+              rel={item.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </header>
+
+  <section aria-labelledby="work-heading">
+    <h2 id="work-heading">Work</h2>
+    <ul class="work">
+      {
+        site.experience.map((role) => (
+          <li>
+            <div class="work-line">
+              <span class="name">{role.company}</span>
+              <span class="sep">—</span>
+              <span class="role-title">{role.title}</span>
+              <span class="dates">{role.dates}</span>
+            </div>
+            <p class="desc">{role.summary}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="projects-heading">
+    <h2 id="projects-heading">Projects</h2>
+    <ul class="projects">
+      {
+        site.projects.map((project) => (
+          <li>
+            {project.href ? (
+              <a
+                class="name"
+                href={project.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {project.name}
+              </a>
+            ) : (
+              <span class="name soon">{project.name}</span>
+            )}
+            <span class="sep">—</span>
+            <span class="desc">{project.description}</span>
+            {project.note && <span class="note"> ({project.note})</span>}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  {
+    posts.length > 0 && (
+      <section aria-labelledby="writing-heading">
+        <h2 id="writing-heading">Writing</h2>
+        <ul class="post-list">
+          {posts.map((post) => (
+            <li>
+              <time datetime={post.data.pubDate.toISOString()}>
+                {post.data.pubDate.toLocaleDateString('en-US', {
+                  year: 'numeric',
+                  month: 'short',
+                  day: 'numeric',
+                })}
+              </time>
+              <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+</BaseLayout>
