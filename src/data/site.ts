@@ -67,6 +67,11 @@ export const site: {
   ],
   projects: [
     {
+      name: 'presage(open source)',
+      description: 'OpenTelemetry-native observability on ClickHouse',
+      href: 'https://github.com/hardikm-5199/presage',
+    },
+    {
       name: 'indieappshub',
       description: 'Hub for discovering indie apps (under development)',
       href: 'https://indieappshub.com',
